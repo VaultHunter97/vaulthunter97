@@ -28,6 +28,18 @@ h1,h2,h3{margin:0;line-height:1.05;font-family:Cinzel,Georgia,serif}
 .moon{position:absolute;left:50%;top:38px;width:120px;height:120px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 40% 38%,#fffaf0,var(--moon) 55%,#f1d9a4);box-shadow:0 0 50px 18px #fff1c855,0 0 140px 40px #9fb0ff33}
 .hills{position:absolute;left:0;right:0;bottom:0;height:110px}
 .hills svg{width:100%;height:100%;display:block}
+.moon{animation:mf 9s ease-in-out infinite}
+@keyframes mf{0%,100%{transform:translate(-50%,0);box-shadow:0 0 50px 18px #fff1c855,0 0 140px 40px #9fb0ff33}50%{transform:translate(-50%,-8px);box-shadow:0 0 64px 24px #fff1c877,0 0 170px 54px #9fb0ff44}}
+.sky2{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 15% 35%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 42% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 38%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 85% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 50%,#fff 50%,transparent 51%);animation:tw 3.5s ease-in-out infinite alternate-reverse}
+.cloud{position:absolute;height:26px;border-radius:999px;background:linear-gradient(90deg,transparent,#b9c4ff22 30%,#b9c4ff2e 50%,#b9c4ff22 70%,transparent);filter:blur(4px);animation:cd linear infinite}
+.cloud.a{top:70px;width:220px;animation-duration:55s}
+.cloud.b{top:150px;width:300px;animation-duration:80s;animation-delay:-35s;opacity:.7}
+.cloud.c{top:110px;width:160px;animation-duration:65s;animation-delay:-50s;opacity:.5}
+@keyframes cd{from{left:-320px}to{left:100%}}
+.shoot{position:absolute;top:40px;left:70%;width:90px;height:1.5px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-20deg);opacity:0;animation:sh 9s ease-in infinite;animation-delay:3s}
+@keyframes sh{0%,88%{opacity:0;translate:0 0}90%{opacity:1}100%{opacity:0;translate:-260px 95px}}
+.hills .h1{animation:hb 14s ease-in-out infinite alternate}
+@keyframes hb{to{transform:translateX(-12px)}}
 .prof{position:relative;max-width:520px;margin:-64px auto 0;padding:0 18px;text-align:center}
 .av{width:116px;height:116px;margin:0 auto;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2a3570,#121a3a);border:3px solid var(--gold);box-shadow:0 0 0 6px var(--bg),0 0 0 7px #d9a44166,0 10px 30px #000a;font:700 34px 'Cinzel Decorative',serif;color:var(--gold2)}
 .av img{width:100%;height:100%;object-fit:cover}
@@ -38,8 +50,11 @@ h1{font:700 clamp(30px,7.5vw,42px)/1.05 'Cinzel Decorative',serif;color:var(--go
 </style>
 <div class="hero">
   <div class="sky"></div>
+  <div class="sky2"></div>
+  <div class="shoot"></div>
   <div class="moon"></div>
-  <div class="hills"><svg viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q60 30 120 58 T240 50 T400 46 V110 H0Z" fill="#141a36"/><path d="M0 88 Q80 60 170 82 T330 74 T400 80 V110 H0Z" fill="#0a0f1f"/></svg></div>
+  <div class="cloud a"></div><div class="cloud b"></div><div class="cloud c"></div>
+  <div class="hills"><svg viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M-20 70 Q60 30 120 58 T240 50 T420 46 V110 H-20Z" fill="#141a36"/><path d="M0 88 Q80 60 170 82 T330 74 T400 80 V110 H0Z" fill="#0a0f1f"/></svg></div>
 </div>
 <div class="prof">
   <div class="av" id="pfp"><img src="https://static-cdn.jtvnw.net/jtv_user_pictures/1fbe6706-16fb-48ce-b249-1f8a65f6de71-profile_image-300x300.png" alt="Profilbild von VaultHunter97"></div>
@@ -130,17 +145,23 @@ document.getElementById('twitch').innerHTML=wrap(twitch,'live',`<span class="ic"
 // Live-Status: fragt decapi.me nach dem Twitch-Status. Klappt nur, wo die Seite Anfragen nach außen darf (z. B. GitHub Pages).
 // Wenn die Abfrage nicht geht, bleibt der Status einfach ausgeblendet.
 const st=document.getElementById('st'),stt=document.getElementById('stt');
+const show=on=>{st.classList.toggle('on',on);stt.textContent=on?'Online':'Offline';st.hidden=false};
+// Letzten Status sofort anzeigen (falls gespeichert), sonst "…" bis die Antwort da ist
+let last=null;try{last=localStorage.getItem('vh_live')}catch(e){}
+if(last!==null)show(last==='1');else{st.hidden=false;stt.textContent='…'}
 async function chk(){
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),6000);
   try{
-    const r=await fetch('https://decapi.me/twitch/uptime/vaulthunter97?t='+Date.now());
+    const r=await fetch('https://decapi.me/twitch/uptime/vaulthunter97?t='+Date.now(),{signal:ac.signal,cache:'no-store'});
     if(!r.ok)throw 0;
     const t=(await r.text()).trim().toLowerCase();
     if(!t||t.includes('error')||t.includes('not found'))throw 0;
-    const on=!t.includes('offline');
-    st.classList.toggle('on',on);stt.textContent=on?'Online':'Offline';st.hidden=false;
-  }catch(e){st.hidden=true}
+    const on=!t.includes('offline');show(on);
+    try{localStorage.setItem('vh_live',on?'1':'0')}catch(e){}
+  }catch(e){if(stt.textContent==='…')st.hidden=true}
+  finally{clearTimeout(to)}
 }
-chk();setInterval(chk,60000);
+chk();setInterval(chk,30000);
 document.getElementById('socials').innerHTML=socials.map(x=>wrap(x,'tile',`${svg(x.i)}<b>${esc(x.n)}</b><small>${x.link?esc(x.s):'folgt bald'}</small>`)).join('');
 document.getElementById('more').innerHTML=more.map(x=>wrap(x,'card',`<span class="ic">${svg(x.i)}</span><div><h3>${esc(x.n)}</h3><p>${esc(x.s)}</p></div><span class="ar">${x.link?'Öffnen →':'folgt bald'}</span>`)).join('');
 }
