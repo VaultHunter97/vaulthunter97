@@ -68,12 +68,12 @@ footer a{color:inherit;display:inline-block;padding:10px;text-underline-offset:3
 // ▼ Hier kannst du Befehle ändern: ["!befehl", "was man dahinter schreibt", "Erklärung", "Zusatz (klein)", Preis in Rubinen]
 const BEFEHLE = {
   zuschauer: { name: "Für alle", gruppen: [
-    { titel: "Rubine sammeln", text: "Rubine sind die Währung im Chat. 100 bekommst du geschenkt, wenn du zum ersten Mal schreibst. Mehr gibt es für „Ich bin da!“ und für deine Kanalpunkte.", liste: [
+    { titel: "Rubine sammeln", text: "Rubine sind die Währung im Chat. 100 bekommst du geschenkt, wenn du zum ersten Mal schreibst. Mehr gibt es für „Tägliche Beute“ und für deine Kanalpunkte.", liste: [
       ["!rubine", "", "Zeigt, wie viele Rubine du hast"],
       ["!shop", "", "Zeigt alle Preise"],
       ["!toprubine", "", "Die fünf reichsten Zuschauer"],
       ["!rubininfo", "", "Erklärt kurz, wie alles funktioniert"],
-      ["!beute", "", "Holt dir Gratis-Rubine", "Geht nur kurz, nachdem jemand den Jackpot oder die Krone gefunden hat"],
+      ["!beute", "", "Holt dir Gratis-Rubine", "Geht nur kurz, nachdem jemand den Jackpot oder die Krone gefunden hat. Deine tägliche Beute holst du dir über die Kanalpunkte"],
     ]},
     { titel: "Rubine ausgeben", text: "Kaufen kannst du nur, während Vault live ist.", liste: [
       ["!truhe", "", "Öffnet eine Schatztruhe", "Darin sind Rubine, ein Zauber, der Jackpot oder 24 Stunden VIP. Manche beißen! 5 am Tag, mit VIP 7", 25],
@@ -84,7 +84,7 @@ const BEFEHLE = {
       ["!vip", "", "Macht dich 7 Tage lang zum VIP", "Zum Bestätigen danach !vip ja schreiben", 500],
     ]},
     { titel: "Stream und Community", liste: [
-      ["!daily", "", "Zeigt, wie oft du schon da warst", "Zählt mit der Kanalpunkte-Belohnung „Ich bin da!“"],
+      ["!daily", "", "Zeigt, wie oft du schon da warst", "Zählt mit der Kanalpunkte-Belohnung „Tägliche Beute“"],
       ["!topdaily", "", "Die fünf treuesten Zuschauer"],
       ["!followage", "", "Zeigt, wie lange du Vault schon folgst"],
       ["!watchtime", "", "Zeigt, wie lange du schon zugeschaut hast"],
