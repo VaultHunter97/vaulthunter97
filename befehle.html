@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat-Befehle von VaultHunter97</title>
+<meta name="description" content="Alle Chat-Befehle auf dem Twitch-Kanal von VaultHunter97: Rubine sammeln, Truhen öffnen und mehr.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0f1f;--panel:#111833;--gold:#d9a441;--gold2:#f4d28a;--ink:#eef0f7;--mute:#a7aec6;--rubin:#ff6f8f;--tw:#a970ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;background:var(--bg)}
+h1,h2,h3{margin:0;font-family:Cinzel,Georgia,serif}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+
+/* Nachthimmel wie auf der Startseite, nur flacher */
+.hero{position:relative;height:190px;overflow:hidden;background:linear-gradient(180deg,#0c1330 0%,#1a2452 60%,#2b2a4a 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.6px 1.6px at 10% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 40%,#fffa 50%,transparent 51%),radial-gradient(1.4px 1.4px at 35% 18%,#fffc 50%,transparent 51%),radial-gradient(1px 1px at 66% 12%,#fff9 50%,transparent 51%),radial-gradient(1.6px 1.6px at 82% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 12%,#fffa 50%,transparent 51%)}
+.moon{position:absolute;right:12%;top:26px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fffaf0,#fff3d6 55%,#f1d9a4);box-shadow:0 0 40px 14px #fff1c844}
+.hero svg{position:absolute;left:0;bottom:0;width:100%;height:80px;display:block}
+
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 48px}
+header{position:relative;margin-top:-72px}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1{font:700 clamp(32px,8vw,46px)/1.1 'Cinzel Decorative',serif;color:var(--gold2);text-shadow:0 2px 0 #0008,0 0 24px #d9a44155}
+.lead{position:relative;max-width:52ch;margin:0;padding-top:clamp(26px,calc(50px - 4vw),34px);color:var(--mute)}
+.lead b{color:var(--ink)}
+
+.sprung{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0}
+.sprung a{padding:6px 0;font-weight:700;color:var(--gold2);text-underline-offset:4px}
+.teil{margin:0;padding-top:58px;font:700 27px/1.2 'Cinzel Decorative',serif;color:var(--ink)}
+.teil:first-child{padding-top:36px}
+.teil+section{margin-top:16px}
+section{margin-top:34px}
+section h2,section h3{font-size:21px;color:var(--gold2)}
+.sub{margin:4px 0 0;color:var(--mute);font-size:15px;max-width:58ch}
+.liste{list-style:none;margin:14px 0 0;padding:0;background:var(--panel);border:1.5px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px #0a0f1f,0 0 0 5px #d9a44155}
+.liste li{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:13px 16px;border-top:1px solid #d9a44126}
+.liste li:first-child{border-top:0}
+.bef{font-weight:800;font-size:17px;color:var(--gold2);overflow-wrap:anywhere}
+.bef i{font-style:normal;font-weight:600;color:#c9b27f}
+.txt{color:var(--ink)}
+.txt small{display:block;color:var(--mute);font-size:14px}
+.preis{white-space:nowrap;font-weight:800;color:var(--rubin)}
+.preis svg{width:13px;height:13px;margin-right:5px;fill:currentColor}
+@media(max-width:560px){.liste li{grid-template-columns:minmax(0,1fr) auto}.txt{grid-column:1/-1;grid-row:2}}
+
+footer{margin-top:44px;text-align:center;font-size:13px;color:var(--mute)}
+footer a{color:inherit;display:inline-block;padding:10px;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="moon"></div><svg viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 70 Q60 30 120 58 T240 50 T420 46 V110 H-20Z" fill="#141a36"/><path d="M0 88 Q80 60 170 82 T330 74 T400 80 V110 H0Z" fill="#0a0f1f"/></svg></div>
+<div class="wrap">
+  <header><h1>Chat-Befehle</h1></header>
+  <p class="lead">Schreib den Befehl einfach in den <b>Twitch-Chat</b>.</p>
+  <nav class="sprung" id="sprung" aria-label="Bereiche"></nav>
+  <main id="inhalt"></main>
+  <footer><a href="https://flexdienst.de/impressumseite-von-21186/" target="_blank" rel="noopener">Impressum</a></footer>
+</div>
+
+<script>
+{
+// ▼ Hier kannst du Befehle ändern: ["!befehl", "was man dahinter schreibt", "Erklärung", "Zusatz (klein)", Preis in Rubinen]
+const BEFEHLE = {
+  zuschauer: { name: "Für alle", gruppen: [
+    { titel: "Rubine sammeln", text: "Rubine sind die Währung im Chat. 100 bekommst du geschenkt, wenn du zum ersten Mal schreibst. Mehr gibt es für „Ich bin da!“ und für deine Kanalpunkte.", liste: [
+      ["!rubine", "", "Zeigt, wie viele Rubine du hast"],
+      ["!shop", "", "Zeigt alle Preise"],
+      ["!toprubine", "", "Die fünf reichsten Zuschauer"],
+      ["!rubininfo", "", "Erklärt kurz, wie alles funktioniert"],
+      ["!beute", "", "Holt dir Gratis-Rubine", "Geht nur kurz, nachdem jemand den Jackpot oder die Krone gefunden hat"],
+    ]},
+    { titel: "Rubine ausgeben", text: "Kaufen kannst du nur, während Vault live ist.", liste: [
+      ["!truhe", "", "Öffnet eine Schatztruhe", "Darin sind Rubine, ein Zauber, der Jackpot oder 24 Stunden VIP. Manche beißen! 5 am Tag, mit VIP 7", 25],
+      ["!effekt", "", "Verzaubert Vaults Kamera", "3 pro Stream", 40],
+      ["!fluch", "", "Verhext Vaults Bildschirm", "2 pro Stream", 100],
+      ["!weg", "Kanalname", "Schlägt vor, wen Vault am Ende raidet", "1 pro Stream", 120],
+      ["!brille", "", "Vault muss 5 Minuten ohne Brille spielen", "1 pro Stream", 200],
+      ["!vip", "", "Macht dich 7 Tage lang zum VIP", "Zum Bestätigen danach !vip ja schreiben", 500],
+    ]},
+    { titel: "Stream und Community", liste: [
+      ["!daily", "", "Zeigt, wie oft du schon da warst", "Zählt mit der Kanalpunkte-Belohnung „Ich bin da!“"],
+      ["!topdaily", "", "Die fünf treuesten Zuschauer"],
+      ["!lurk", "", "Sagt Bescheid, dass du nur leise zuschaust"],
+      ["gg", "", "Feiert mit einer Ladung Emotes"],
+      ["!death", "", "Zeigt, wie oft Vault schon gestorben ist"],
+      ["!ziel", "", "Zeigt den Stand vom Spendenziel"],
+    ]},
+    { titel: "Infos und Links", liste: [
+      ["!befehle", "", "Der Link zu dieser Seite"],
+      ["!dc", "", "Der Link zum Discord"],
+      ["!social", "", "Alle anderen Kanäle"],
+      ["!zenkai", "", "Alles zum Naruto-RP und den Charakteren"],
+      ["!kh", "", "Welche Kingdom-Hearts-Teile schon durch sind"],
+    ]},
+  ]},
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RUBIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>';
+const zeile = ([b, dazu, t, klein, preis]) => `<li><span class="bef">${esc(b)}${dazu ? ` <i>${esc(dazu)}</i>` : ""}</span><span class="txt">${esc(t)}${klein ? `<small>${esc(klein)}</small>` : ""}</span>${preis ? `<span class="preis" aria-label="${preis} Rubine">${RUBIN}${preis}</span>` : ""}</li>`;
+const mehrere = Object.keys(BEFEHLE).length > 1, H = mehrere ? "h3" : "h2";
+document.getElementById("inhalt").innerHTML = Object.entries(BEFEHLE).map(([k, teil]) => (mehrere ? `<h2 class="teil" id="${k}">${esc(teil.name)}</h2>` : "") +
+  teil.gruppen.map(g => `<section><${H}>${esc(g.titel)}</${H}>${g.text ? `<p class="sub">${esc(g.text)}</p>` : ""}<ul class="liste">${g.liste.map(zeile).join("")}</ul></section>`).join("")).join("");
+if (mehrere) document.getElementById("sprung").innerHTML = Object.entries(BEFEHLE).map(([k, teil]) => `<a href="#${k}">${esc(teil.name)}</a>`).join("");
+else document.getElementById("sprung").remove();
+}
+</script>
+</body>
+</html>
