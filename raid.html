@@ -43,7 +43,7 @@ input,select{background:#18181b;border:1px solid #53535f;border-radius:4px;paddi
 <section id="schau" hidden><button class="lei" id="zurueck">Zurück zur Liste</button><div id="spieler"></div><div class="un"><div class="in" id="wer"></div><button class="raid" id="raid"></button></div></section>
 <div id="lauf" role="status" hidden><b></b><button>Raid abbrechen</button></div><div id="meld" role="status" hidden></div>
 <script>
-// Diese Seite enthält keine Zugangsdaten. Alles holt sie sich über das OBS-Fenster "Vault Zentrale", das sie geöffnet hat.
+// Stand 30.12.2026. Diese Seite enthält keine Zugangsdaten. Alles holt sie sich über das OBS-Fenster "Vault Zentrale", das sie geöffnet hat.
 const $=i=>document.getElementById(i),el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e},CHEF=window.opener;
 const offen=new Map();let nr=0,mt;
 function frage(was,d={}){return new Promise(r=>{const id=++nr;offen.set(id,r);CHEF.postMessage({vault:"raid",id,was,...d},"*");setTimeout(()=>{if(offen.delete(id))r({ok:false,text:"Die Vault Zentrale antwortet nicht. Läuft Streamer.bot?"})},15000)})}
