@@ -76,6 +76,7 @@ const BEFEHLE = {
       ["!shop", "", "Zeigt alle Preise"],
       ["!toprubine", "", "Die fünf reichsten Zuschauer"],
       ["!rubininfo", "", "Erklärt kurz, wie alles funktioniert"],
+      ["!schenken", "@Name 20", "Schenkt jemandem Rubine von dir", "Bis 100 am Tag, und 100 Rubine bleiben immer bei dir. Geht nur, während Vault live ist"],
       ["!beute", "", "Holt dir Gratis-Rubine", "Geht nur kurz, nachdem jemand den Jackpot oder die Krone gefunden hat. Deine tägliche Beute holst du dir über die Kanalpunkte"],
     ]},
     { titel: "Rubine ausgeben", text: "Kaufen kannst du nur, während Vault live ist.", liste: [
@@ -153,7 +154,7 @@ const BEFEHLE = {
 };
 
 // ▼ Diese Befehle gehen auch im YouTube-Chat
-const AUCH_YOUTUBE = ["!zitat", "!lurk", "gg", "!death", "!ziel", "!befehle", "!dc", "!social", "!zenkai", "!kh"];
+const AUCH_YOUTUBE = ["!uptime", "!zitat", "!lurk", "gg", "!death", "!ziel", "!befehle", "!dc", "!social", "!zenkai", "!kh"];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const RUBIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>';
