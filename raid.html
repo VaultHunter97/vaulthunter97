@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="origin"><meta name="viewport" content="width=device-width"><title>Kanal raiden</title><style>
+*{margin:0;padding:0;box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%}
+body{background:#101013;color:#efeff1;font:14px/1.4 Inter,Roobert,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input,select{font:inherit;color:inherit;border:0}button{cursor:pointer}:focus-visible{outline:2px solid #a970ff;outline-offset:1px}
+#oben{padding:12px 14px 8px;display:grid;gap:9px}#mitte{flex:1;overflow-y:auto;padding:4px 14px 14px;scrollbar-width:thin;scrollbar-color:#6b6b73 transparent}
+.sr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sr label{font-size:12.5px;color:#c8c8d0;font-weight:600;display:block;margin-bottom:3px}
+input,select{background:#18181b;border:1px solid #53535f;border-radius:4px;padding:7px 11px;width:100%}select{width:auto}.f{position:relative}
+.vor{position:absolute;z-index:5;left:0;right:0;top:100%;background:#18181b;border:1px solid #53535f;border-radius:4px;max-height:360px;overflow-y:auto}.vor button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;padding:5px 8px}.vor button:hover,.vor button.an{background:#3d2a63}.vor img{width:32px;height:43px;border-radius:3px;background:#3a3a43;object-fit:cover}
+.c{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.c button{background:#3a3a43;border-radius:4px;padding:6px 11px;font-size:13.5px}.c button:hover{background:#4a4a55}.c button[aria-pressed=true]{background:#5c3aa0;font-weight:600}.c button:disabled{opacity:.45;cursor:default}
+.c .ta{background:#00604f;color:#d9fff6;font-weight:600}.c .ta:hover{background:#0b7a66}.c em{font-style:normal;color:#c8c8d0;font-size:13px;font-weight:600}#zahl{margin-left:auto;color:#c8c8d0;font-size:13px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}h2{font-size:15px;font-weight:600;margin:4px 0 8px}
+.s{background:#26262c;border-radius:6px;overflow:hidden;text-align:left;display:flex;flex-direction:column;position:relative}.s:hover{outline:2px solid #a970ff}
+.th{position:relative;aspect-ratio:16/9;background:#18181b;width:100%}.th img{width:100%;height:100%;object-fit:cover;display:block}.z,.d{position:absolute;bottom:6px;left:6px;background:#000b;border-radius:3px;padding:1px 6px;font-size:12px;font-weight:600}.d{left:auto;right:6px;top:6px;bottom:auto;font-weight:400}
+.in{display:flex;gap:10px;padding:9px 10px 10px;width:100%}.in>div{min-width:0;flex:1}.av{width:36px;height:36px;border-radius:50%;flex:none;background:#3a3a43;object-fit:cover}h3{font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.in p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dedee3;font-size:13px}.in .g{color:#c9a6ff}
+.ma{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.ma i{font-style:normal;font-size:11.5px;background:#3a3a43;border-radius:3px;padding:1px 6px}.ma .r{background:#00604f;color:#d9fff6}.ma .w{background:#c22f3f;color:#fff;font-weight:600}
+#wuensche{background:#3a1319;border:1px solid #c22f3f;border-radius:6px;padding:10px;margin-bottom:12px}#wuensche h2{color:#ffb3ba;margin-top:0}#wuensche .s{background:#54202a;box-shadow:inset 0 0 0 2px #e0465a}#wuensche .gr{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}#wuensche .s{flex-direction:row}#wuensche .th{width:172px;flex:none;aspect-ratio:auto;min-height:104px}#wuensche .th img{position:absolute;inset:0}#wuensche .in{width:auto;flex:1;min-width:0;padding-bottom:36px}#wuensche .av{display:none}
+.off{display:flex;gap:10px;align-items:center;background:#54202a;border-radius:4px;padding:6px 10px;margin-top:6px}.off span{flex:1;min-width:0;overflow-wrap:anywhere}.off button,.x{background:#0006;border-radius:4px;padding:3px 9px;font-size:12.5px}.off button:hover,.x:hover{background:#000a}.x{position:absolute;bottom:8px;right:8px;z-index:2}
+.wk{position:relative;display:grid}
+.leer{color:#adadb8;text-align:center;padding:46px 14px}.mehr{display:block;margin:12px auto 0;background:#3a3a43;border-radius:4px;padding:8px 16px}
+#schau{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px}#spieler{flex:1;min-height:300px;background:#000;border-radius:6px;overflow:hidden}#spieler iframe{width:100%;height:100%;border:0;display:block}
+.lei{background:#3a3a43;border-radius:4px;padding:8px 13px;align-self:start}.lei:hover{background:#4a4a55}.un{display:flex;gap:14px;align-items:center}.un .in{padding:0;flex:1;min-width:0}.un .av{width:46px;height:46px}
+.raid{background:#9147ff;color:#fff;font-weight:700;border-radius:4px;padding:12px 24px;font-size:16px}.raid:hover{background:#772ce8}.raid:disabled{background:#53535f;cursor:default}
+#lauf{background:#3d2a63;padding:10px 14px;display:flex;gap:12px;align-items:center}#lauf b{flex:1}#lauf button{background:#8c2430;border-radius:4px;padding:8px 14px;font-weight:600}#lauf button:hover{background:#a82c3a}
+#meld{position:fixed;right:14px;bottom:14px;max-width:380px;background:#8c2430;border-radius:4px;padding:9px 14px;box-shadow:0 3px 12px #000a;z-index:9}#meld.gut{background:#0c5c45}
+@media(max-width:620px){.sr{grid-template-columns:1fr}.un{flex-wrap:wrap}}
+</style></head><body>
+<div id="oben" hidden>
+<div class="sr"><div class="f"><label for="name">Name</label><input id="name" autocomplete="off" placeholder="Kanal direkt suchen"></div>
+<div class="f"><label for="kat">Kategorie</label><input id="kat" autocomplete="off" placeholder="Spiel oder Kategorie suchen"><div class="vor" id="vor" hidden></div></div>
+<div class="f"><label for="tag">Tags</label><input id="tag" autocomplete="off" maxlength="25" placeholder="Tag eingeben und Enter drücken"></div></div>
+<div class="c" id="filter"></div>
+<div class="c"><em>Tags:</em><span id="tags" class="c"></span><span id="zahl"></span><select id="sort" aria-label="Sortierung"><option value="viel">Meiste Zuschauer zuerst</option><option value="wenig">Wenigste Zuschauer zuerst</option><option value="neu">Kürzlich gestartet</option></select><button id="frisch">Aktualisieren</button></div></div>
+<main id="mitte"><div class="leer" id="start">Dieses Fenster öffnet sich aus der Vault Zentrale in OBS.</div><section id="wuensche" hidden></section><section id="liste"></section></main>
+<section id="schau" hidden><button class="lei" id="zurueck">Zurück zur Liste</button><div id="spieler"></div><div class="un"><div class="in" id="wer"></div><button class="raid" id="raid"></button></div></section>
+<div id="lauf" role="status" hidden><b></b><button>Raid abbrechen</button></div><div id="meld" role="status" hidden></div>
+<script>
+// Diese Seite enthält keine Zugangsdaten. Alles holt sie sich über das OBS-Fenster "Vault Zentrale", das sie geöffnet hat.
+const $=i=>document.getElementById(i),el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e},CHEF=window.opener;
+const offen=new Map();let nr=0,mt;
+function frage(was,d={}){return new Promise(r=>{const id=++nr;offen.set(id,r);CHEF.postMessage({vault:"raid",id,was,...d},"*");setTimeout(()=>{if(offen.delete(id))r({ok:false,text:"Die Vault Zentrale antwortet nicht. Läuft Streamer.bot?"})},15000)})}
+addEventListener("message",e=>{if(!CHEF||e.source!==CHEF||!e.data||e.data.vault!=="raid")return;if(e.data.neu){daten().then(malen);return}const r=offen.get(e.data.id);if(r){offen.delete(e.data.id);r(e.data)}});
+const hol=(pfad)=>frage("twitch",{art:"GET",pfad}),enc=encodeURIComponent;
+function melde(t,gut){const m=$("meld");m.textContent=t;m.className=gut?"gut":"";m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,6000)}
+const teile=(l,n)=>{const r=[];for(let i=0;i<l.length;i+=n)r.push(l.slice(i,i+n));return r};
+async function seiten(pfad,max){let r=[],nach="";for(let i=0;i<max;i++){const a=await hol(pfad+(nach?"&after="+enc(nach):""));if(!a.ok){if(!i)fehler=a.text;break}r=r.concat(a.daten.data||[]);nach=a.daten.pagination&&a.daten.pagination.cursor;if(!nach)break}return r}
+
+let fehler="",ich={},meine=null,spiel={id:"",name:""},wahl=null,D={von:[],an:[],wunsch:[]},pool=new Map(),folgt=null,ichfolge=new Set(),bilder=new Map(),zeigen=40,ergebnis=null,da=null,geladen=false;
+const an=new Set(),tags=["Deutsch"],TAG=864e5,klein=s=>(s||"").toLowerCase();
+const passt=(n,s)=>klein(n)===klein(s.user_login)||klein(n)===klein(s.user_name);
+const FILTER=[["alle","Alle"],["ich","Folge ich",s=>ichfolge.has(s.user_id)],["mir","Folgt mir",s=>folgt&&folgt.has(s.user_id)],["von","Hat mich geraidet (30 Tage)",s=>D.von.some(r=>passt(r.name,s)&&Date.now()-r.zeit<30*TAG)],["an","Zuletzt von mir geraidet",s=>D.an.some(r=>passt(r.name,s))],["spiel","Gleiche Kategorie",s=>spiel.id&&s.game_id===spiel.id],["gross","Gleich groß oder kleiner",s=>meine!=null&&s.viewer_count<=Math.max(meine,1)]];
+FILTER.forEach(([i,t])=>{const b=el("button","",t);b.dataset.i=i;b.onclick=()=>{if(i==="alle")an.clear();else an.has(i)?an.delete(i):an.add(i);zeigen=40;malen()};$("filter").append(b)});
+const deutsch=()=>tags.some(t=>klein(t)==="deutsch"),hatTag=(s,t)=>(klein(t)==="deutsch"&&s.language==="de")||(s.tags||[]).some(x=>klein(x)===klein(t));
+
+async function daten(){const a=await frage("daten");if(a.ok)D=a.daten;return a}
+const dazu=l=>l.forEach(s=>{if(s.type!=="live"&&s.type!==undefined||s.user_id===ich.id)return;pool.set(s.user_id,s)});
+async function live(feld,l){return(await Promise.all(teile([...new Set(l)],100).map(t=>hol("streams?first=100&"+t.map(x=>feld+"="+enc(x)).join("&"))))).flatMap(a=>a.ok?a.daten.data:[])}
+const imSpiel=(id,n)=>seiten("streams?first=100&game_id="+enc(id)+(deutsch()?"&language=de":""),n);
+async function laden(){if(laden.an)return;laden.an=true;fehler="";$("frisch").disabled=true;if(!geladen)$("liste").replaceChildren(el("div","leer","Kanäle werden geladen …"));
+  try{const[d,k,m]=await Promise.all([daten(),hol("channels?broadcaster_id={ich}"),hol("streams?user_id={ich}")]);if(!k.ok){fehler=k.text}else{const c=k.daten.data[0];ich={id:c.broadcaster_id};spiel={id:c.game_id,name:c.game_name}}
+    meine=m.ok&&m.daten.data[0]?m.daten.data[0].viewer_count:null;const namen=[...D.von,...D.an,...D.wunsch].map(x=>klein(x.name)).filter(n=>/^\w{2,25}$/.test(n));
+    if(!folgt&&k.ok){folgt=new Set((await seiten("channels/followers?broadcaster_id={ich}&first=100",10)).map(x=>x.user_id))}
+    const[f,g,r,s,w]=await Promise.all([seiten("streams/followed?user_id={ich}&first=100",5),folgt&&folgt.size?live("user_id",[...folgt]):[],namen.length?live("user_login",namen):[],spiel.id?imSpiel(spiel.id,3):[],wahl?imSpiel(wahl.id,5):[]]);
+    pool.clear();ichfolge=new Set(f.map(x=>x.user_id));[w,s,r,g,f].forEach(dazu);geladen=true}finally{laden.an=false;$("frisch").disabled=false}
+  malen();gesichter()}
+async function gesichter(){const l=[...pool.keys(),...(ergebnis||[]).map(s=>s.user_id)].filter(x=>!bilder.has(x));if(!l.length)return;for(const t of teile([...new Set(l)],100)){const a=await hol("users?"+t.map(x=>"id="+enc(x)).join("&"));if(a.ok)a.daten.data.forEach(u=>bilder.set(u.id,u.profile_image_url))}
+  document.querySelectorAll("img.av[data-i]").forEach(i=>{const u=bilder.get(i.dataset.i);if(u&&!i.src)i.src=u})}
+
+const vorTagen=t=>{const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/TAG+.5);return d<=0?"heute":d===1?"gestern":"vor "+d+" Tagen"};
+const wunschVon=s=>D.wunsch.filter(w=>passt(w.name,s)),wt=l=>"Wunsch von "+[...new Set(l.map(w=>w.wer))].join(", ");
+function marken(s){const m=el("div","ma"),i=(t,k)=>m.append(el("i",k||"",t)),w=wunschVon(s);if(w.length)i(wt(w),"w");const v=D.von.filter(r=>passt(r.name,s)).sort((a,b)=>b.zeit-a.zeit)[0],a=D.an.filter(r=>passt(r.name,s)).sort((a,b)=>b.zeit-a.zeit)[0];
+  if(v)i("Hat dich "+vorTagen(v.zeit)+" geraidet","r");if(a)i("Von dir "+vorTagen(a.zeit)+" geraidet");if(ichfolge.has(s.user_id))i("Folge ich");if(folgt&&folgt.has(s.user_id))i("Folgt mir");return m}
+function kopf(s){const i=el("img","av");i.alt="";i.dataset.i=s.user_id;if(bilder.get(s.user_id))i.src=bilder.get(s.user_id);const d=el("div");d.append(el("h3","",s.user_name),el("p","",s.title||"Ohne Titel"),el("p","g",s.game_name||"Keine Kategorie"),marken(s));return[i,d]}
+const dauer=s=>{const m=Math.max(0,Math.floor((Date.now()-Date.parse(s.started_at))/6e4));return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")+" h"},leute=n=>n.toLocaleString("de-DE")+" Zuschauer";
+function karte(s){const b=el("button","s"),t=el("div","th"),i=el("img"),n=el("div","in");i.alt="";i.loading="lazy";i.src=(s.thumbnail_url||"").replace("{width}","440").replace("{height}","248")+"?"+Math.floor(Date.now()/6e4);i.onerror=()=>i.remove();t.append(i,el("span","z",leute(s.viewer_count)),el("span","d",dauer(s)));n.append(...kopf(s));b.append(t,n);b.title=s.title||"";b.onclick=()=>ansehen(s);return b}
+const weg=n=>async e=>{e.stopPropagation();const a=await frage("wunschweg",{name:n});if(!a.ok)return melde(a.text);D=a.daten;malen()};
+function malen(){
+  [...$("filter").children].forEach(b=>{const i=b.dataset.i;b.setAttribute("aria-pressed",i==="alle"?!an.size:an.has(i));if(i==="gross"){b.disabled=meine==null;b.title=meine==null?"Geht, sobald du live bist":"Du hast gerade "+leute(meine)}if(i==="spiel"){b.disabled=!spiel.id;b.title=spiel.name||""}});
+  $("tags").replaceChildren(...tags.map(t=>{const b=el("button","ta",t+"  ✕");b.title="Tag entfernen";b.onclick=()=>{tags.splice(tags.indexOf(t),1);klein(t)==="deutsch"?laden():malen()};return b}));if(!deutsch()){const b=el("button","","+ Deutsch");b.onclick=()=>{tags.unshift("Deutsch");laden()};$("tags").append(b)}
+  // Raid-Wünsche immer oben, egal welcher Filter an ist
+  const w=$("wuensche"),gr=new Map();D.wunsch.forEach(x=>{const k=klein(x.name);if(!gr.has(k))gr.set(k,[]);gr.get(k).push(x)});w.hidden=!gr.size||!geladen;const g=el("div","gr"),o=[];
+  gr.forEach((l,k)=>{const s=[...pool.values()].find(s=>passt(k,s));if(s){const h=el("div","wk"),x=el("button","x","Wunsch entfernen");x.onclick=weg(k);h.append(karte(s),x);g.append(h)}else{const r=el("div","off"),t=el("span"),x=el("button","","Entfernen");t.append(el("b","",l[0].name)," ist gerade offline. "+wt(l)+", "+vorTagen(l[0].zeit)+".");x.onclick=weg(k);r.append(t,x);o.push(r)}});
+  w.replaceChildren(el("h2","",gr.size===1?"Raid-Wunsch aus dem Chat":"Raid-Wünsche aus dem Chat"),g,...o);
+  const L=$("liste");if(!geladen)return;let l;
+  if(ergebnis)l=ergebnis;else l=[...pool.values()].filter(s=>(!wahl||s.game_id===wahl.id)&&tags.every(t=>hatTag(s,t))&&FILTER.every(([i,,f])=>!f||!an.has(i)||f(s)));
+  const so=$("sort").value;l=[...l].sort((a,b)=>so==="wenig"?a.viewer_count-b.viewer_count:so==="neu"?Date.parse(b.started_at)-Date.parse(a.started_at):b.viewer_count-a.viewer_count);
+  $("zahl").textContent=l.length===1?"1 Kanal live":l.length+" Kanäle live";
+  if(!l.length){L.replaceChildren(el("div","leer",fehler||(ergebnis?hinweis:"Gerade ist niemand live, der dazu passt. Nimm einen Filter oder Tag heraus.")));return}
+  const r=el("div","gr");r.append(...l.slice(0,zeigen).map(karte));L.replaceChildren(r);if(l.length>zeigen){const b=el("button","mehr","Mehr anzeigen");b.onclick=()=>{zeigen+=40;malen()};L.append(b)}}
+
+// ---------- Suchen ----------
+let nt,hinweis="";$("name").oninput=()=>{clearTimeout(nt);const q=$("name").value.trim().replace(/^@|^(https?:\/\/)?(www\.)?twitch\.tv\//gi,"").replace(/[\/?].*$/,"");if(q.length<2){ergebnis=null;malen();return}
+  nt=setTimeout(async()=>{const k=klein(q),[a,b]=await Promise.all([hol("search/channels?live_only=true&first=30&query="+enc(q)),/^\w{2,25}$/.test(k)?hol("users?login="+k):{ok:false}]);const l=a.ok?a.daten.data.map(x=>x.id):[],u=b.ok&&b.daten.data[0];if(u)l.unshift(u.id);const s=l.length?await live("user_id",l):[];
+    if(!$("name").value.toLowerCase().includes(k))return;ergebnis=s.filter(x=>x.user_id!==ich.id);hinweis=u&&!s.some(x=>x.user_id===u.id)?u.display_name+" ist gerade offline.":a.ok?"Kein Kanal mit diesem Namen ist gerade live.":a.text;zeigen=40;malen();gesichter()},400)};
+let kt;$("kat").oninput=()=>{clearTimeout(kt);const q=$("kat").value.trim();if(!q&&wahl){wahl=null;laden()}if(q.length<2){$("vor").hidden=true;return}
+  kt=setTimeout(async()=>{const a=await hol("search/categories?first=30&query="+enc(q));if(!a.ok||$("kat").value.trim()!==q)return;$("vor").replaceChildren(...a.daten.data.map(c=>{const b=el("button"),i=el("img");i.alt="";i.loading="lazy";i.src=(c.box_art_url||"").replace("52x72","72x96");b.append(i,el("span","",c.name));b.onmousedown=e=>{e.preventDefault();wahl={id:c.id,name:c.name};$("kat").value=c.name;$("vor").hidden=true;$("name").value="";ergebnis=null;laden()};return b}));$("vor").scrollTop=0;$("vor").hidden=!a.daten.data.length},300)};
+$("kat").onblur=()=>setTimeout(()=>{$("vor").hidden=true;$("kat").value=wahl?wahl.name:""},150);
+$("kat").onkeydown=e=>{const l=[...$("vor").children],i=l.findIndex(x=>x.className==="an");if($("vor").hidden||!l.length)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const n=(i+(e.key==="ArrowDown"?1:-1)+l.length)%l.length;l.forEach((x,j)=>x.className=j===n?"an":"");l[n].scrollIntoView({block:"nearest"})}else if(e.key==="Enter")l[Math.max(0,i)].onmousedown(e);else if(e.key==="Escape")$("vor").hidden=true};
+$("tag").onkeydown=e=>{const t=$("tag").value.trim().replace(/^#/,"");if(e.key!=="Enter"||!t)return;$("tag").value="";if(tags.some(x=>klein(x)===klein(t)))return;tags.push(t);klein(t)==="deutsch"?laden():malen()};
+$("sort").onchange=malen;$("frisch").onclick=()=>laden();
+
+// ---------- Stream ansehen und raiden ----------
+function ansehen(s){da=s;$("oben").hidden=$("mitte").hidden=true;$("schau").hidden=false;$("wer").replaceChildren(...kopf(s));$("wer").querySelector(".ma").prepend(el("i","",leute(s.viewer_count)));const f=el("iframe");f.allow="autoplay; fullscreen";f.title="Stream von "+s.user_name;f.src="https://player.twitch.tv/?channel="+enc(s.user_login)+"&parent="+enc(location.hostname)+"&muted=true&autoplay=true";$("spieler").replaceChildren(f);knopf()}
+function knopf(){const b=$("raid");if(!da)return;b.disabled=meine==null||!!raidZiel;b.textContent=meine==null?"Raiden geht erst, wenn du live bist":da.user_name+" raiden"}
+$("zurueck").onclick=()=>{da=null;$("spieler").replaceChildren();$("schau").hidden=true;$("oben").hidden=$("mitte").hidden=false;malen()};
+let raidZiel=null,ende=0,uhr;
+$("raid").onclick=async()=>{const s=da;$("raid").disabled=true;const a=await frage("raiden",{nutzer:s.user_id,login:s.user_login,anzeige:s.user_name});if(!a.ok){melde(a.text);return knopf()}raidZiel=s;ende=Date.now()+9e4;clearInterval(uhr);uhr=setInterval(ticken,500);ticken();knopf();daten()};
+function ticken(){const r=Math.ceil((ende-Date.now())/1000),z=$("lauf");z.hidden=false;z.firstChild.textContent=r>0?"Raid auf "+raidZiel.user_name+" startet in "+r+" Sekunden.":"Der Raid auf "+raidZiel.user_name+" ist unterwegs.";z.lastChild.hidden=r<=0;if(r<=0){clearInterval(uhr);setTimeout(()=>{z.hidden=true;raidZiel=null;knopf()},8000)}}
+$("lauf").lastChild.onclick=async()=>{const a=await frage("abbrechen",{login:raidZiel.user_login});if(!a.ok)return melde(a.text);clearInterval(uhr);raidZiel=null;$("lauf").hidden=true;knopf();daten().then(malen);melde("Raid abgebrochen.",1)};
+
+if(CHEF){$("start").remove();$("oben").hidden=false;$("sort").value="viel";laden();setInterval(()=>{if(!document.hidden&&!da&&!$("name").value)laden()},9e4);
+  let alt="";setInterval(()=>{const n=[screenX,screenY,outerWidth,outerHeight].join();if(n!==alt){alt=n;CHEF.postMessage({vault:"raid",was:"platz",platz:n},"*")}},2000)}
+</script></body></html>
